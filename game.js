@@ -180,8 +180,11 @@
   };
 
   // ---- show / hide ----
-  const open = () => {
+  let auto = false;       // true when we opened it because the connection dropped
+  let dismissed = false;  // visitor closed it while still offline: don't keep popping it up
+  const open = (byNetwork = false) => {
     if (!box.hidden) return;
+    auto = byNetwork;
     C = palette(); sizeCanvas(); reset();
     box.hidden = false;
     document.documentElement.classList.add('offline-open');
@@ -196,14 +199,34 @@
   addEventListener('keydown', e => {
     if (box.hidden) return;
     if (e.code === 'Space' || e.key === 'ArrowUp') { e.preventDefault(); jump(); }
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') dismiss();
   });
   canvas.addEventListener('pointerdown', e => { e.preventDefault(); jump(); });
-  box.querySelector('.offline-close').addEventListener('click', close);
+  const dismiss = () => { if (auto) dismissed = true; close(); };
+  box.querySelector('.offline-close').addEventListener('click', dismiss);
 
-  addEventListener('offline', open);
-  addEventListener('online', close);
-  if (!navigator.onLine) open();
+  // Is the internet really there? navigator.onLine alone isn't enough: on PCs with
+  // virtual network adapters (WSL, VPNs, VirtualBox) it stays "online" even with Wi-Fi off.
+  // So ask the server for a tiny file; the service worker lets this request through untouched.
+  const reachable = () =>
+    fetch('sw.js?probe=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
+      .then(() => true, () => false);
+  let checking = false;
+  const check = async () => {
+    if (checking) return;
+    checking = true;
+    const online = navigator.onLine && await reachable();
+    checking = false;
+    if (!online) { if (!dismissed) open(true); }
+    else { dismissed = false; if (auto && !box.hidden) close(); }
+  };
+
+  addEventListener('offline', () => open(true));
+  addEventListener('online', check);
+  addEventListener('focus', check);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  setInterval(() => { if (!document.hidden) check(); }, 8000);
+  check();
   // little easter egg: yoursite/#kitty opens the game any time
   if (location.hash === '#kitty') open();
   addEventListener('hashchange', () => { if (location.hash === '#kitty') open(); });

@@ -1,6 +1,6 @@
 // Keeps a copy of the site so it still opens (with the Kitty game) when there is no internet.
 // Network first: visitors always get the latest version when online.
-const CACHE = 'afia-site-v1';
+const CACHE = 'afia-site-v2';
 const CORE = [
   './',
   'index.html',
@@ -36,6 +36,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;           // leave Google Fonts etc. alone
   if (/\.(pdf|mp4)$/i.test(url.pathname)) return;        // don't store big files
+  if (url.searchParams.has('probe')) return;             // connection check: always ask the real network
 
   e.respondWith(
     fetch(req)
