@@ -1,6 +1,6 @@
 // Keeps a copy of the site so it still opens (with the Kitty game) when there is no internet.
 // Network first: visitors always get the latest version when online.
-const CACHE = 'afia-site-v3';
+const CACHE = 'afia-site-v4';
 const CORE = [
   './',
   'index.html',
@@ -39,7 +39,10 @@ self.addEventListener('fetch', e => {
   if (url.searchParams.has('probe')) return;             // connection check: always ask the real network
 
   // pages: always check with the server (GitHub would otherwise let browsers reuse a 10-minute-old copy)
-  const live = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache' }) : fetch(req);
+  // and don't wait forever: some PCs hang instead of failing when the Wi-Fi is off
+  const net = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache' }) : fetch(req);
+  const live = req.mode !== 'navigate' ? net
+    : Promise.race([net, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 6000))]);
   e.respondWith(
     live
       .then(res => {

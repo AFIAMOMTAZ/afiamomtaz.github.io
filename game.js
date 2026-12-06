@@ -208,9 +208,13 @@
   // Is the internet really there? navigator.onLine alone isn't enough: on PCs with
   // virtual network adapters (WSL, VPNs, VirtualBox) it stays "online" even with Wi-Fi off.
   // So ask the server for a tiny file; the service worker lets this request through untouched.
-  const reachable = () =>
-    fetch('sw.js?probe=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
-      .then(() => true, () => false);
+  const reachable = () => {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 4000);   // no answer in 4 s = offline
+    return fetch('sw.js?probe=' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: stop.signal })
+      .then(() => true, () => false)
+      .finally(() => clearTimeout(timer));
+  };
   let checking = false;
   const check = async () => {
     if (checking) return;
