@@ -335,6 +335,38 @@ a { color: inherit; }
   padding: 9px 0; border-top: 1px dashed var(--line); font-size: .93rem;
 }
 .cert-list time { flex: none; font-size: .76rem; letter-spacing: .06em; color: var(--white-dim); white-space: nowrap; }
+.cert-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 18px; }
+.cert-shots > :first-child:nth-last-child(odd) { grid-column: span 2; aspect-ratio: 16 / 9; }
+.cert-shot {
+  padding: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; cursor: zoom-in;
+  background: #fff; aspect-ratio: 4 / 3; transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.cert-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cert-shot:hover, .cert-shot:focus-visible { transform: translateY(-3px); border-color: var(--pink); box-shadow: 0 6px 18px rgba(240,141,184,.25); outline: none; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px; background: rgba(5,7,15,.9); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s;
+}
+.lightbox.show { opacity: 1; }
+.lightbox[hidden] { display: none; }
+html.lb-open { overflow: hidden; }
+.lb-fig { margin: 0; max-width: min(1000px, 100%); display: flex; flex-direction: column; align-items: center; }
+.lb-fig img { max-width: 100%; max-height: calc(100vh - 140px); border: 3px solid var(--pink); border-radius: 6px; background: #fff; box-shadow: 0 0 40px rgba(240,141,184,.2); }
+.lb-fig figcaption { margin-top: 12px; text-align: center; color: #f4f1ea; }
+.lb-fig strong { display: block; font-size: 1rem; }
+.lb-fig span { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #8fa6ff; }
+.lb-close, .lb-nav {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.lb-close { position: absolute; top: 18px; right: 18px; }
+.lb-close:hover, .lb-nav:hover { border-color: var(--pink); color: var(--pink); }
+@media (max-width: 700px) {
+  .lightbox { padding: 64px 10px 80px; }
+  .lb-nav { position: absolute; bottom: 20px; }
+  .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); }
+}
 @media (max-width: 1100px) { .certs { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .certs { grid-template-columns: 1fr; } }
 

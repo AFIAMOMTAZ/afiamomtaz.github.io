@@ -89,3 +89,40 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 // ---------- footer year ----------
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// ---------- certificate viewer ----------
+(() => {
+  const box = document.getElementById('lightbox');
+  const shots = [...document.querySelectorAll('.cert-shot')];
+  if (!box || !shots.length) return;
+  const img = box.querySelector('img'), cap = box.querySelector('strong'), sub = box.querySelector('figcaption span');
+  let i = 0, last = null;
+  const show = n => {
+    i = (n + shots.length) % shots.length;
+    const s = shots[i].dataset;
+    img.src = s.full; img.alt = s.cap + ' certificate';
+    cap.textContent = s.cap; sub.textContent = s.sub;
+  };
+  const open = n => {
+    last = document.activeElement; show(n);
+    box.hidden = false; document.documentElement.classList.add('lb-open');
+    requestAnimationFrame(() => box.classList.add('show'));
+    box.querySelector('.lb-close').focus();
+  };
+  const close = () => {
+    box.classList.remove('show'); document.documentElement.classList.remove('lb-open');
+    setTimeout(() => { box.hidden = true; }, 250);
+    if (last) last.focus();
+  };
+  shots.forEach((b, n) => b.addEventListener('click', () => open(n)));
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();

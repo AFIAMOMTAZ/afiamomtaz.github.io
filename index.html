@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>try{if(sessionStorage.getItem('introSeen'))document.documentElement.classList.add('splash-seen');if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
@@ -49,7 +49,8 @@
       <path d="M92 52 Q100 60 92 76"/><path d="M108 52 Q100 60 108 76"/>
     </symbol>
   </svg>
-  <div class="bow-stage" id="bowStage" aria-hidden="true" hidden>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate" hidden><button class="lb-close" type="button" aria-label="Close">&times;</button><button class="lb-nav lb-prev" type="button" aria-label="Previous certificate">&#8249;</button><figure class="lb-fig"><img alt=""><figcaption><strong></strong><span></span></figcaption></figure><button class="lb-nav lb-next" type="button" aria-label="Next certificate">&#8250;</button></div>
+<div class="bow-stage" id="bowStage" aria-hidden="true" hidden>
     <div class="bow-light"></div>
     <div class="bow3d bow-big"><span class="bow3d-body"></span></div>
   </div>
@@ -370,6 +371,7 @@
             <li><span>Advanced Learning Algorithms</span><time>Jun 2025</time></li>
             <li><span>Unsupervised Learning, Recommenders, Reinforcement Learning</span><time>Sep 2025</time></li>
           </ul>
+          <div class="cert-shots"><button class="cert-shot" type="button" data-full="assets/certs/ml-specialization.jpg" data-cap="Machine Learning Specialization" data-sub="Coursera · DeepLearning.AI &amp; Stanford Online · Sep 2025"><img src="assets/certs/ml-specialization.jpg" alt="Machine Learning Specialization certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/ml-supervised.jpg" data-cap="Supervised Machine Learning: Regression and Classification" data-sub="Coursera · Apr 2025"><img src="assets/certs/ml-supervised.jpg" alt="Supervised Machine Learning: Regression and Classification certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/ml-advanced.jpg" data-cap="Advanced Learning Algorithms" data-sub="Coursera · Jun 2025"><img src="assets/certs/ml-advanced.jpg" alt="Advanced Learning Algorithms certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/ml-unsupervised.jpg" data-cap="Unsupervised Learning, Recommenders, Reinforcement Learning" data-sub="Coursera · Sep 2025"><img src="assets/certs/ml-unsupervised.jpg" alt="Unsupervised Learning, Recommenders, Reinforcement Learning certificate" loading="lazy" width="900" height="680"></button></div>
         </article>
 
         <article class="cert reveal">
@@ -379,6 +381,7 @@
             <li><span>Intro to Ansys Fluent</span><time>Sep 2025</time></li>
             <li><span>Getting Started with Ansys Mechanical</span><time>Sep 2025</time></li>
           </ul>
+          <div class="cert-shots"><button class="cert-shot" type="button" data-full="assets/certs/ansys-fluent.jpg" data-cap="Intro to Ansys Fluent" data-sub="Ansys · Sep 2025"><img src="assets/certs/ansys-fluent.jpg" alt="Intro to Ansys Fluent certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/ansys-mechanical.jpg" data-cap="Getting Started with Ansys Mechanical" data-sub="Ansys · Sep 2025"><img src="assets/certs/ansys-mechanical.jpg" alt="Getting Started with Ansys Mechanical certificate" loading="lazy" width="900" height="680"></button></div>
         </article>
 
         <article class="cert reveal">
@@ -389,6 +392,7 @@
             <li><span>Machine Learning Onramp</span><time>Apr 2025</time></li>
             <li><span>Deep Learning Onramp</span><time>Apr 2025</time></li>
           </ul>
+          <div class="cert-shots"><button class="cert-shot" type="button" data-full="assets/certs/matlab-onramp.jpg" data-cap="MATLAB Onramp" data-sub="MathWorks · Apr 2025"><img src="assets/certs/matlab-onramp.jpg" alt="MATLAB Onramp certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/ml-onramp.jpg" data-cap="Machine Learning Onramp" data-sub="MathWorks · Apr 2025"><img src="assets/certs/ml-onramp.jpg" alt="Machine Learning Onramp certificate" loading="lazy" width="900" height="680"></button><button class="cert-shot" type="button" data-full="assets/certs/dl-onramp.jpg" data-cap="Deep Learning Onramp" data-sub="MathWorks · Apr 2025"><img src="assets/certs/dl-onramp.jpg" alt="Deep Learning Onramp certificate" loading="lazy" width="900" height="680"></button></div>
         </article>
       </div>
     </section>
@@ -464,6 +468,6 @@
   <script src="intro.js?v=4"></script>
   <script src="game.js?v=6"></script>
   <script src="bow.js?v=4"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
