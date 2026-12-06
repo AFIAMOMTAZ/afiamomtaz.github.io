@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
   <script>try{if(sessionStorage.getItem('introSeen'))document.documentElement.classList.add('splash-seen');if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
@@ -19,9 +19,7 @@
       <p class="splash-kicker">Mechanical Engineering · BUET</p>
       <p class="splash-name">Afia Mahmuda Momtaz</p>
       <div class="splash-bar" aria-hidden="true"><i></i></div>
-      <button class="splash-enter" type="button">Enter</button>
-      <p class="splash-hint"><span class="mouse-only">Move your cursor through the molecules · press Enter to continue</span><span class="touch-only">Drag your finger through the molecules · tap Enter to continue</span></p>
-    </div>
+      <button class="splash-enter" type="button">Enter</button>    </div>
   </div>
 
   <!-- ===== Offline game ===== -->
@@ -51,11 +49,9 @@
       <path d="M92 52 Q100 60 92 76"/><path d="M108 52 Q100 60 108 76"/>
     </symbol>
   </svg>
-  <div class="bow-stage" id="bowStage" role="dialog" aria-label="Pink bow" hidden>
-    <div class="bow-light" aria-hidden="true"></div>
+  <div class="bow-stage" id="bowStage" aria-hidden="true" hidden>
+    <div class="bow-light"></div>
     <div class="bow3d bow-big"><span class="bow3d-body"></span></div>
-    <p class="bow-hint"><span class="mouse-only">Drag to spin · Esc to close</span><span class="touch-only">Drag to spin · tap outside to close</span></p>
-    <button class="bow-close" type="button" aria-label="Close">✕</button>
   </div>
 
   <div class="grain" aria-hidden="true"></div>
@@ -112,7 +108,7 @@
       <!-- background line-art: gears (mechanical engineering) + solid–liquid interface (molecular dynamics) -->
       <svg class="schematic" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <g class="lineart">
-         <g class="gears" transform="translate(0 800) scale(.7) translate(0 -800)">
+         <g class="gears" transform="translate(0 826) scale(.7) translate(0 -800)">
           <g class="gear gear-big">
             <circle cx="150" cy="720" r="120" fill="none" stroke-width="20" stroke-dasharray="18.85 18.85"/>
             <circle cx="150" cy="720" r="108" fill="none"/>
@@ -177,27 +173,18 @@
       <div class="hero-inner">
         <figure class="hero-photo">
           <img src="assets/afia-cover.jpg" alt="Afia Mahmuda Momtaz sitting on the lawn at BUET" width="720" height="900">
-          <button class="bow3d bow-mini" type="button" aria-label="Open the pink bow"><span class="bow3d-body"></span></button>
         </figure>
 
         <div class="hero-text">
           <p class="kicker">Mechanical Engineering · BUET</p>
           <h2 class="hero-title">Afia Mahmuda Momtaz</h2>
           <p class="hero-role">Undergraduate Researcher</p>
-          <p class="hero-bio">I spend half of my life in engineering and the other half in literature. On the engineering side, I love building projects and working on research, mostly in energy systems, molecular dynamics and heat transfer. The rest of the time I'm usually immersed in the wistful worlds of the Brontës and Steinbeck.</p>
+          <p class="hero-bio">I spend half of my life in engineering and the other half in literature. On the engineering side, I love building projects and working on research, mostly in energy systems, molecular dynamics and heat transfer. The rest of the time I'm usually immersed in the wistful worlds of the Brontës and Steinbeck. Both are real passions of mine, and I've never wanted to choose between them.</p>
 
           <div class="hero-cta">
             <a class="btn btn-sun" href="#research">View research</a>
             <a class="btn btn-ghost" href="assets/Afia_Momtaz_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-          </div>
-
-          <ul class="hero-facts">
-            <li><b>3.99</b><span>CGPA</span></li>
-            <li><b>Top 2%</b><span>of the class</span></li>
-            <li><b>2</b><span>Publications</span></li>
-            <li><b>2</b><span>Projects</span></li>
-          </ul>
-        </div>
+          </div>        </div>
       </div>
 
       <a class="scroll-cue" href="#about" aria-label="Scroll to About">▼</a>
@@ -341,7 +328,7 @@
             <ul class="chips">
               <li>ESP32</li><li>SolidWorks</li><li>YOLO</li><li>OpenCV</li><li>Python</li>
             </ul>
-            <p class="muted small">Team: Aryan Nafis, Afia Mahmuda Momtaz, Ramis Mobasshira Mounata</p>
+            <p class="muted small">Team: Afia Mahmuda Momtaz, Aryan Nafis, Ramis Mobasshira Mounata</p>
             <div class="project-links">
               <a class="link-arrow" href="assets/projects/iron-spider-poster.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a>
             </div>
@@ -434,7 +421,7 @@
 
   <script src="intro.js?v=4"></script>
   <script src="game.js?v=6"></script>
-  <script src="bow.js?v=1"></script>
+  <script src="bow.js?v=2"></script>
   <script src="script.js?v=11"></script>
 </body>
 </html>
