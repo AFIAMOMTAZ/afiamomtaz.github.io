@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
   <script>try{if(sessionStorage.getItem('introSeen'))document.documentElement.classList.add('splash-seen');if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
@@ -34,6 +34,28 @@
       <p class="offline-score"><span>Score <b id="kScore">0</b></span><span>Best <b id="kBest">0</b></span></p>
       <button class="btn btn-ghost offline-close" type="button">Back to the site</button>
     </div>
+  </div>
+
+  <!-- ===== Pink bow: shape used by every bow layer, and the spotlight view ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bow-shape" viewBox="0 0 200 140">
+      <path d="M92 56 C70 30 30 8 14 26 C2 40 6 70 22 80 C44 92 76 80 92 72 Z"/>
+      <path d="M108 56 C130 30 170 8 186 26 C198 40 194 70 178 80 C156 92 124 80 108 72 Z"/>
+      <path d="M92 74 L64 130 L78 122 L86 136 L104 78 Z"/>
+      <path d="M108 74 L136 130 L122 122 L114 136 L96 78 Z"/>
+      <path d="M86 50 Q100 43 114 50 L116 77 Q100 84 84 77 Z"/>
+    </symbol>
+    <symbol id="bow-folds" viewBox="0 0 200 140">
+      <path d="M90 62 C70 46 40 30 24 36"/><path d="M90 68 C66 70 40 66 26 58"/>
+      <path d="M110 62 C130 46 160 30 176 36"/><path d="M110 68 C134 70 160 66 174 58"/>
+      <path d="M92 52 Q100 60 92 76"/><path d="M108 52 Q100 60 108 76"/>
+    </symbol>
+  </svg>
+  <div class="bow-stage" id="bowStage" role="dialog" aria-label="Pink bow" hidden>
+    <div class="bow-light" aria-hidden="true"></div>
+    <div class="bow3d bow-big"><span class="bow3d-body"></span></div>
+    <p class="bow-hint"><span class="mouse-only">Drag to spin · Esc to close</span><span class="touch-only">Drag to spin · tap outside to close</span></p>
+    <button class="bow-close" type="button" aria-label="Close">✕</button>
   </div>
 
   <div class="grain" aria-hidden="true"></div>
@@ -90,7 +112,7 @@
       <!-- background line-art: gears (mechanical engineering) + solid–liquid interface (molecular dynamics) -->
       <svg class="schematic" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <g class="lineart">
-         <g class="gears" transform="translate(0 800) scale(.6) translate(0 -800)">
+         <g class="gears" transform="translate(0 800) scale(.7) translate(0 -800)">
           <g class="gear gear-big">
             <circle cx="150" cy="720" r="120" fill="none" stroke-width="20" stroke-dasharray="18.85 18.85"/>
             <circle cx="150" cy="720" r="108" fill="none"/>
@@ -150,21 +172,31 @@
         </g>
       </svg>
 
+      <span class="hud" aria-hidden="true"></span>
+
       <div class="hero-inner">
         <figure class="hero-photo">
           <img src="assets/afia-cover.jpg" alt="Afia Mahmuda Momtaz sitting on the lawn at BUET" width="720" height="900">
+          <button class="bow3d bow-mini" type="button" aria-label="Open the pink bow"><span class="bow3d-body"></span></button>
         </figure>
 
         <div class="hero-text">
           <p class="kicker">Mechanical Engineering · BUET</p>
           <h2 class="hero-title">Afia Mahmuda Momtaz</h2>
           <p class="hero-role">Undergraduate Researcher</p>
-          <p class="hero-bio">I spend half my life in engineering and the other half in literature. On the engineering side, I love building projects and working on research, mostly in energy systems, molecular dynamics and heat transfer. The rest of the time I'm usually immersed in the wistful worlds of the Brontës and Steinbeck.</p>
+          <p class="hero-bio">I spend half of my life in engineering and the other half in literature. On the engineering side, I love building projects and working on research, mostly in energy systems, molecular dynamics and heat transfer. The rest of the time I'm usually immersed in the wistful worlds of the Brontës and Steinbeck.</p>
 
           <div class="hero-cta">
             <a class="btn btn-sun" href="#research">View research</a>
             <a class="btn btn-ghost" href="assets/Afia_Momtaz_CV.pdf" target="_blank" rel="noopener">Download CV</a>
           </div>
+
+          <ul class="hero-facts">
+            <li><b>3.99</b><span>CGPA</span></li>
+            <li><b>Top 2%</b><span>of the class</span></li>
+            <li><b>2</b><span>Publications</span></li>
+            <li><b>2</b><span>Projects</span></li>
+          </ul>
         </div>
       </div>
 
@@ -402,6 +434,7 @@
 
   <script src="intro.js?v=4"></script>
   <script src="game.js?v=6"></script>
+  <script src="bow.js?v=1"></script>
   <script src="script.js?v=11"></script>
 </body>
 </html>
