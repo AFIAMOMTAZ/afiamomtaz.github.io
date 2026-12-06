@@ -310,6 +310,34 @@ a { color: inherit; }
   .project-media .project-img { max-width: none; }
 }
 
+/* certifications */
+.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cert {
+  display: flex; flex-direction: column;
+  padding: 22px 22px 18px; border-radius: var(--radius);
+  background: var(--black-2); border: 1px solid var(--line); border-top: 3px solid var(--blue);
+}
+.cert:nth-child(2) { border-top-color: var(--pink); }
+.cert-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.cert-mark {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-size: .9rem; color: var(--blue);
+  border: 2px solid var(--blue); background: var(--black);
+}
+.cert:nth-child(2) .cert-mark { color: var(--pink); border-color: var(--pink); }
+.cert-issuer { margin: 0; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); line-height: 1.4; }
+.cert-date { margin: 2px 0 0; font-size: .8rem; color: var(--white-dim); }
+.cert h3 { margin: 0 0 12px; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+.cert-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.cert-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 0; border-top: 1px dashed var(--line); font-size: .93rem;
+}
+.cert-list time { flex: none; font-size: .76rem; letter-spacing: .06em; color: var(--white-dim); white-space: nowrap; }
+@media (max-width: 1100px) { .certs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .certs { grid-template-columns: 1fr; } }
+
 /* research */
 .pubs { display: grid; gap: 22px; }
 .pub h3 { margin: 8px 0 10px; font-weight: 700; font-size: 1.15rem; line-height: 1.4; }
@@ -510,7 +538,11 @@ html[data-theme="light"] .gears-art { opacity: 1; }
 html[data-theme="light"] .interests li,
 html[data-theme="light"] .pubs .card,
 html[data-theme="light"] .skill-grid .panel:nth-child(odd),
-html[data-theme="light"] .radio { background: #fdeef5; border-color: #f5cfe0; }
+html[data-theme="light"] .radio,
+html[data-theme="light"] .cert:nth-child(2) { background: #fdeef5; border-color: #f5cfe0; }
+html[data-theme="light"] .cert:nth-child(2) { border-top-color: var(--pink); }
+html[data-theme="light"] .cert:nth-child(2) .cert-mark { color: #b83a76; border-color: #d95f98; }
+html[data-theme="light"] .cert:nth-child(2) .cert-list li { border-top-color: #f5cfe0; }
 html[data-theme="light"] .skill-grid .panel:nth-child(odd) .keys li { background: #fff; border-color: #f5cfe0; }
 html[data-theme="light"] .interests .orb { border-color: #d95f98; }
 html[data-theme="light"] .gears-art .gear-big { stroke: #a9bbff; }
