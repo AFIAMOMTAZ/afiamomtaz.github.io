@@ -76,6 +76,21 @@
     raf = requestAnimationFrame(step);
   };
 
+  // the first time someone tries to scroll down from the cover (once per visit)
+  const onScrollTry = e => {
+    try { if (sessionStorage.getItem('bowSeen')) return; } catch (_) {}
+    const html = document.documentElement;
+    if (html.classList.contains('splash-open') || html.classList.contains('offline-open')) return;
+    if (scrollY > innerHeight * .6) return;                           // only from the cover
+    if (e.type === 'wheel' && e.deltaY <= 0) return;                  // scrolling up doesn't count
+    if (e.type === 'keydown' && !['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) return;
+    try { sessionStorage.setItem('bowSeen', '1'); } catch (_) {}
+    play();
+  };
+  addEventListener('wheel', onScrollTry, { passive: true });
+  addEventListener('touchmove', onScrollTry, { passive: true });
+  addEventListener('keydown', onScrollTry);
+
   photo.addEventListener('click', play);
   stage.addEventListener('click', finish);
   addEventListener('keydown', e => { if (playing && e.key === 'Escape') finish(); });

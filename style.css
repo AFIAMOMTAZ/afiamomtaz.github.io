@@ -132,6 +132,9 @@ a { color: inherit; }
 .schematic .h2o .o { opacity: .9; }
 .schematic .h2o .h { fill: var(--white); opacity: .5; }
 
+.gears-art { position: absolute; z-index: -1; fill: none; stroke: var(--white); stroke-width: 1.5; opacity: .16; pointer-events: none; overflow: visible; }
+.gears-photo { top: calc(100% + 24px); left: -48px; width: 260px; }   /* just under the photo */
+.gears-corner { display: none; }
 .gear { transform-box: fill-box; transform-origin: center; }
 .gear-big { animation: spin 60s linear infinite; }
 .gear-small { animation: spin 30s linear infinite reverse; }
@@ -501,9 +504,17 @@ html[data-theme="light"] .console-name span,
 html[data-theme="light"] .highlights b,
 html[data-theme="light"] .topbar-name { color: #b83a76; }
 /* light mode: gears in light blue */
-html[data-theme="light"] .schematic .lineart:has(.gear) { opacity: 1; }
-html[data-theme="light"] .schematic .gear { stroke: #a9bbff; }
-html[data-theme="light"] .schematic .gear-small { stroke: #f4a9ca; }
+html[data-theme="light"] .gears-art { opacity: 1; }
+
+/* light mode: some boxes in soft pink so the page isn't all grey */
+html[data-theme="light"] .interests li,
+html[data-theme="light"] .pubs .card,
+html[data-theme="light"] .skill-grid .panel:nth-child(odd),
+html[data-theme="light"] .radio { background: #fdeef5; border-color: #f5cfe0; }
+html[data-theme="light"] .skill-grid .panel:nth-child(odd) .keys li { background: #fff; border-color: #f5cfe0; }
+html[data-theme="light"] .interests .orb { border-color: #d95f98; }
+html[data-theme="light"] .gears-art .gear-big { stroke: #a9bbff; }
+html[data-theme="light"] .gears-art .gear-small { stroke: #f4a9ca; }
 html[data-theme="light"] .grain { opacity: .025; }
 html { transition: none; }
 body { transition: background-color .3s ease, color .3s ease; }
@@ -526,6 +537,18 @@ html[data-theme="light"] .theme-toggle .i-moon { display: none; }
 /* phones: one theme button (in the top bar) and section titles that fit on one line */
 @media (max-width: 900px) { .console > .theme-toggle { display: none; } }
 @media (max-width: 600px) { .sec-head h2 { font-size: 1.2rem; white-space: nowrap; } .sec-head { gap: 12px; } }
+
+/* ---------- front page: email + LinkedIn ---------- */
+.hero-contact { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.hero-contact a {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .92rem; color: var(--white-dim); text-decoration: none;
+  border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+}
+.hero-contact a:hover, .hero-contact a:focus-visible { color: var(--pink); border-bottom-color: currentColor; outline: none; }
+.hero-contact svg { width: 17px; height: 17px; flex: none; color: var(--blue); }
+html[data-theme="light"] .hero-contact a:hover, html[data-theme="light"] .hero-contact a:focus-visible { color: #b83a76; }
+@media (max-width: 900px) { .hero-contact { justify-content: center; } }
 
 /* ---------- front page: HUD corner marks ---------- */
 
@@ -570,4 +593,7 @@ html[data-theme="light"] .hud { --c: rgba(47,91,255,.45); }
 
 @media (max-width: 900px) {
   .hud { inset: 12px; --l: 20px; }
+  .gears-photo { display: none; }
+  .gears-corner { display: block; left: -18px; bottom: 26px; width: 210px; }
+  .hero { padding-bottom: 200px; }   /* room for the gears under the buttons */
 }

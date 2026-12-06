@@ -1,6 +1,6 @@
 // Keeps a copy of the site so it still opens (with the Kitty game) when there is no internet.
 // Network first: visitors always get the latest version when online.
-const CACHE = 'afia-site-v6';
+const CACHE = 'afia-site-v7';
 const CORE = [
   './',
   'index.html',
