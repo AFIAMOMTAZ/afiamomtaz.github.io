@@ -135,7 +135,12 @@ a { color: inherit; }
 .gears-art { position: absolute; z-index: -1; fill: none; stroke: var(--white); stroke-width: 1.5; opacity: .16; pointer-events: none; overflow: visible; }
 .gears-photo { top: calc(100% + 24px); left: -48px; width: 260px; }   /* just under the photo */
 .gears-corner { display: none; }
-.gear { transform-box: fill-box; transform-origin: center; }
+.gear { transform-box: view-box; }   /* each gear turns about its own centre (set inline) */
+.gear .teeth { fill: currentColor; fill-opacity: .14; }
+/* dark mode: big gear cobalt, small gear soft pink */
+.gears-art { opacity: .8; }
+.gears-art .gear-big { stroke: #4a72ff; color: #4a72ff; }
+.gears-art .gear-small { stroke: #f6b4d1; color: #f6b4d1; }
 .gear-big { animation: spin 60s linear infinite; }
 .gear-small { animation: spin 30s linear infinite reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -578,8 +583,8 @@ html[data-theme="light"] .cert:nth-child(2) .cert-mark { color: #b83a76; border-
 html[data-theme="light"] .cert:nth-child(2) .cert-list li { border-top-color: #f5cfe0; }
 html[data-theme="light"] .skill-grid .panel:nth-child(odd) .keys li { background: #fff; border-color: #f5cfe0; }
 html[data-theme="light"] .interests .orb { border-color: #d95f98; }
-html[data-theme="light"] .gears-art .gear-big { stroke: #a9bbff; }
-html[data-theme="light"] .gears-art .gear-small { stroke: #f4a9ca; }
+html[data-theme="light"] .gears-art .gear-big { stroke: #a9bbff; color: #a9bbff; }
+html[data-theme="light"] .gears-art .gear-small { stroke: #f4a9ca; color: #f4a9ca; }
 html[data-theme="light"] .grain { opacity: .025; }
 html { transition: none; }
 body { transition: background-color .3s ease, color .3s ease; }
@@ -661,4 +666,96 @@ html[data-theme="light"] .hud { --c: rgba(47,91,255,.45); }
   .gears-photo { display: none; }
   .gears-corner { display: block; left: -18px; bottom: 26px; width: 210px; }
   .hero { padding-bottom: 200px; }   /* room for the gears under the buttons */
+}
+/* =========================================================
+   Depth, section variety and 60-30-10 colour balance
+   1. soft shadows in dark mode
+   2. varied section layouts
+   3. 60-30-10 colour balance: 60 black / 30 cobalt / 10 pink
+   ========================================================= */
+:root {
+  --navy: #050919;                 /* the "30": deep cobalt surfaces */
+  --black-2: #0a0f24;              /* cards: black with a cobalt tint */
+  --black-3: #111a3a;
+  --line: #1c2548;
+  --shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 22px 44px -22px rgba(47,91,255,.42), 0 12px 28px -6px rgba(0,0,0,.75);
+  --shadow-hover: inset 0 1px 0 rgba(255,255,255,.07), 0 26px 54px -20px rgba(47,91,255,.6), 0 14px 32px -6px rgba(0,0,0,.8);
+}
+html[data-theme="light"] {
+  --navy: #f0f3ff;
+  --shadow: 0 1px 2px rgba(20,30,80,.06), 0 14px 30px -16px rgba(20,30,80,.22);
+  --shadow-hover: 0 2px 4px rgba(20,30,80,.08), 0 20px 40px -16px rgba(31,71,238,.3);
+}
+
+/* 1. soft shadows on every box */
+.card, .cert, .panel, .interests li, .radio {
+  box-shadow: var(--shadow);
+  transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+}
+.card:hover, .cert:hover, .panel:hover, .radio:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.hero-photo img { box-shadow: 0 0 34px rgba(240,141,184,.18), 0 30px 60px -20px rgba(0,0,0,.9); }
+
+/* 3. cobalt as the supporting 30% */
+.console { background: var(--navy); border-right-color: rgba(47,91,255,.28); }
+.topbar { background: rgba(5,9,25,.94) !important; }
+html[data-theme="light"] .topbar { background: rgba(255,255,255,.94) !important; }
+.sec-stripes { background: linear-gradient(90deg, var(--pink) 0 18px, var(--blue) 18px 120px, var(--line) 120px); }
+.card { border-top: 2px solid rgba(47,91,255,.55); }
+.interests .orb { background: var(--blue-soft); }
+.chips li { border-color: rgba(47,91,255,.35); color: var(--white); background: var(--blue-soft); }
+
+/* big outlined section numbers (retro readout) */
+.sec-no {
+  font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.4px var(--blue); letter-spacing: .02em;
+}
+
+/* 2a. every other section sits on a full-width cobalt band, title on the right */
+#education, #projects, #skills, #contact { isolation: isolate; padding-bottom: 76px; margin-top: 56px; }
+#education::before, #projects::before, #skills::before, #contact::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%;
+  width: calc(100vw - var(--sidebar-w)); transform: translateX(-50%);
+  background:
+    linear-gradient(rgba(47,91,255,.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(47,91,255,.07) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--navy);
+  border-top: 1px solid rgba(47,91,255,.3); border-bottom: 1px solid rgba(47,91,255,.3);
+}
+#education .sec-head, #projects .sec-head, #skills .sec-head, #contact .sec-head { flex-direction: row-reverse; }
+#education .sec-stripes, #projects .sec-stripes, #skills .sec-stripes, #contact .sec-stripes {
+  background: linear-gradient(270deg, var(--pink) 0 18px, var(--blue) 18px 120px, var(--line) 120px);
+}
+#education + section, #projects + section, #skills + section { padding-top: 76px; }
+
+/* 2b. leadership: centred title with lines on both sides */
+#leadership .sec-head { justify-content: center; }
+#leadership .sec-head::before { content: ""; flex: 1; height: 2px; background: linear-gradient(270deg, var(--blue) 0 100px, var(--line) 100px); }
+#leadership .sec-stripes { background: linear-gradient(90deg, var(--blue) 0 100px, var(--line) 100px); }
+
+/* 2c. contact: a centred panel */
+#contact .radio { text-align: center; max-width: 720px; margin: 0 auto; border-top: 3px solid var(--pink); }
+#contact .radio-buttons { justify-content: center; }
+
+@media (min-width: 1101px) {
+  /* about: objective on the left, interests as a column on the right */
+  #about { display: grid; grid-template-columns: 1.55fr 1fr; column-gap: 28px; align-items: start; }
+  #about .sec-head { grid-column: 1 / -1; }
+  #about .about-grid { grid-column: 1; grid-row: 2 / span 2; }
+  #about .sub-head { grid-column: 2; grid-row: 2; margin-top: 0; }
+  #about .interests { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; gap: 10px; }
+  /* leadership: two columns of milestones */
+  #leadership .timeline { columns: 2; column-gap: 56px; }
+  #leadership .timeline li { break-inside: avoid; }
+}
+@media (min-width: 601px) {
+  /* projects: pictures alternate sides */
+  .project:nth-child(even) { flex-direction: row-reverse; }
+}
+@media (max-width: 600px) {
+  .sec-no { font-size: 1.9rem; }
+  #education, #projects, #skills, #contact { margin-top: 40px; padding-bottom: 56px; }
+}
+@media (min-width: 1101px) {
+  #leadership .timeline::before { display: none; }
+  #leadership .timeline li::after { content: ""; position: absolute; left: -20px; top: 22px; bottom: -6px; width: 1px; background: var(--line); }
 }
